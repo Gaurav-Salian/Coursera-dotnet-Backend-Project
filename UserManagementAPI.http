@@ -1,0 +1,61 @@
+@UserManagementAPI_HostAddress = http://localhost:5130
+
+### 1. SUCCESS → Valid token → 200 OK + list of users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQWRtaW4iLCJleHAiOjQ5MjE3MTE1ODB9.uNcvgUO7wncu08G-ONtBcrkON3CHDK7A6kLVbiofykM
+###
+
+### 2. FAIL → No token → 401 Unauthorized
+GET {{UserManagementAPI_HostAddress}}/api/users
+
+###
+
+### 3. FAIL → Wrong token → 401 Unauthorized
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer thisiscompletelywrong
+
+###
+
+### 4. SUCCESS → Create new user → 201 Created
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQWRtaW4iLCJleHAiOjQ5MjE3MTE1ODB9.uNcvgUO7wncu08G-ONtBcrkON3CHDK7A6kLVbiofykM
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Garcia",
+  "email": "maria.garcia@techhive.com",
+  "department": "HR"
+}
+
+###
+
+### 5. SUCCESS → Get single user
+GET {{UserManagementAPI_HostAddress}}/api/users/3
+Authorization: Bearer eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQWRtaW4iLCJleHAiOjQ5MjE3MTE1ODB9.uNcvgUO7wncu08G-ONtBcrkON3CHDK7A6kLVbiofykM
+
+
+###
+@Host = http://localhost:5130
+
+### THIS WILL WORK NOW — 200 OK
+GET {{Host}}/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTYiLCJuYW1lIjoiQWRtaW4gVXNlciIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiZXhwIjo0ODAwMDAwMDAwfQ.-T90nRZO9r2f1X4X2k7Z8x9b3c5d7f9h0i2j4l6n8p0
+
+
+####
+
+@host = http://localhost:5130
+
+### SUCCESS - 200 OK
+GET {{host}}/api/users
+Authorization: Bearer eyJhbGciOiJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGRzaWctbW9yZSNobWFjLXNoYTI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQWRtaW4iLCJleHAiOjQ5MjE3MTE1ODB9.uNcvgUO7wncu08G-ONtBcrkON3CHDK7A6kLVbiofykM
+
+### 401 - No token
+GET {{host}}/api/users
+
+###
+
+### 401 - Wrong token
+GET {{host}}/api/users
+Authorization: Bearer wrongtoken123
